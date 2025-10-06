@@ -78,12 +78,14 @@ const OrderForm = ({ onAddOrder }) => {
             value={item.name}
             onChange={(e) => handleItemChange(index, 'name', e.target.value)}
           />
+          <h4>Cantidad:</h4>
           <input
             type="number"
             placeholder="Cantidad"
             value={item.quantity}
             onChange={(e) => handleItemChange(index, 'quantity', e.target.value)}
           />
+          <h4>Precio:</h4>
           <input
             type="number"
             placeholder="Precio"
