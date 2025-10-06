@@ -27,7 +27,7 @@ const Dashboard = () => {
       <OrderStats orders={orders} />
       <OrderForm onAddOrder={handleAddOrder} />
       <OrderFilter selectedStatus={statusFilter} onStatusChange={handleStatusChange} />
-      <OrderList orders={filteredOrders} />
+      <OrderList orders={filteredOrders} setOrders={setOrders} />
     </div>
   );
 };

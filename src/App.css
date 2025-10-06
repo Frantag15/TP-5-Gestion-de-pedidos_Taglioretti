@@ -1,16 +1,23 @@
+/* Fondo azul oscuro y contenido centrado */
 body {
   font-family: sans-serif;
   margin: 0;
   padding: 20px;
-  background-color: #f4f4f9;
-  color: #333;
+  background-color: #0b1d3f; /* azul oscuro */
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
 }
 
 .App {
   max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
 }
 
+/* Dashboard con grid y centrado */
 .dashboard {
   display: grid;
   grid-template-areas:
@@ -20,60 +27,93 @@ body {
     "list list";
   grid-template-columns: 1fr 1fr;
   gap: 20px;
+  justify-items: center;
 }
 
 .dashboard h1 {
   grid-area: header;
   text-align: center;
-  color: #4a4a4a;
-}
-
-.order-stats {
-  grid-area: stats;
-  background: #fff;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.order-form {
-  grid-area: form;
-  background: #fff;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.order-filter {
-  grid-area: filter;
-  background: #fff;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  color: #ffffff; /* Título en blanco */
+  font-size: 2.5rem;
   margin-bottom: 20px;
 }
 
+/* Estadísticas, formulario y filtro */
+.order-stats,
+.order-form,
+.order-filter {
+  background: #1e2a50;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  color: #fff;
+  width: 100%;
+}
+
+.order-form input,
+.order-filter select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background-color: #0b1d3f;
+  color: #fff;
+}
+
+.order-form button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.order-form button[type="submit"] {
+  background-color: #28a745;
+  color: #fff;
+}
+
+.order-form button[type="button"] {
+  background-color: #6c757d;
+  color: #fff;
+}
+
+.order-form button:hover {
+  opacity: 0.85;
+}
+
+/* Lista de pedidos */
 .order-list {
   grid-area: list;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 20px;
+  width: 100%;
 }
 
+/* Card de pedido */
 .order-item {
-  background: #fff;
+  background: #1e2a50; /* azul card */
   padding: 20px;
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  border-left: 5px solid #007bff;
+  border-left: 5px solid orange;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  color: #fff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.order-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.4);
 }
 
 .order-item h3 {
   margin-top: 0;
-}
-
-.order-item p {
-  margin: 5px 0;
 }
 
 .order-item ul {
@@ -81,43 +121,60 @@ body {
   margin-top: 10px;
 }
 
-.order-form .item-input {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-.order-form input {
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-
-.order-form button {
-  padding: 10px 15px;
+/* Botón eliminar */
+.delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
   border: none;
-  background-color: #007bff;
-  color: white;
-  border-radius: 4px;
+  color: #ff6b6b;
+  font-size: 20px;
   cursor: pointer;
+  transition: color 0.2s;
+}
+
+.delete-btn:hover {
+  color: #ff3b3b;
+}
+
+/* Botones de estado */
+.status-buttons {
+  display: flex;
+  gap: 5px;
   margin-top: 10px;
 }
 
-.order-form button[type="button"] {
-  background-color: #6c757d;
-}
-.order-form button[type="button"]:last-of-type {
-  background-color: #28a745;
-}
-
-
-.order-filter select {
-  padding: 8px;
-  border: 1px solid #ccc;
+.status-btn {
+  padding: 5px 10px;
+  border: none;
   border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
 }
 
+.status-btn.pending {
+  background-color: #6c6c6c;
+  color: #dcdcdc;
+}
+
+.status-btn.shipped {
+  background-color: #f0c040;
+  color: #fff5e6;
+}
+
+.status-btn.delivered {
+  background-color: #55c57a;
+  color: #fff;
+}
+
+.status-btn:hover {
+  opacity: 0.85;
+}
+
+/* Errores de formulario */
 .error {
-  color: #dc3545;
+  color: #ff6b6b;
   margin-bottom: 10px;
 }
